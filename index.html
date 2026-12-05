@@ -1,111 +1,53 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07130f">
-<title>GORILLA UNIVERSE</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07130f"><title>GORILLA UNIVERSE</title>
 <style>
-:root{color-scheme:dark;--lime:#b7ff4a;--cyan:#64e6d0;--panel:#10231d}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07130f;color:#f4fff8;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
-.shade{position:fixed;inset:0;background:linear-gradient(180deg,rgba(3,14,10,.68),transparent 35%,rgba(3,14,10,.76));pointer-events:none}
-header{position:fixed;top:env(safe-area-inset-top,12px);left:0;right:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.brand{font-weight:1000;letter-spacing:.08em;font-size:clamp(18px,4vw,28px);text-shadow:0 3px 18px #000}.brand span{color:var(--lime)}
-.pill{border:1px solid #a9f76b66;background:#10251ddd;border-radius:99px;padding:8px 12px;font-size:12px;color:#d9ffb8}
-main{position:fixed;inset:0;display:grid;place-items:center;padding:82px 18px 28px;z-index:1}
-.panel{width:min(440px,100%);padding:26px;border:1px solid #b7ff4a44;border-radius:28px;background:linear-gradient(145deg,#10271feF,#07140fee);box-shadow:0 24px 90px #0009;backdrop-filter:blur(15px)}
-.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:10px;color:var(--lime);font-weight:800}
-h1{font-size:clamp(32px,8vw,48px);line-height:.98;margin:10px 0 12px;font-weight:1000;letter-spacing:-.05em}
-p{color:#b8ccc1;line-height:1.5;font-size:14px}
-.actions{display:grid;gap:10px;margin-top:22px}
-button{border:0;border-radius:15px;padding:15px 18px;font-weight:850;font-size:15px;cursor:pointer;color:#07130f;background:var(--lime);box-shadow:0 7px 25px #b7ff4a22}
-button.secondary{background:#1c3b30;color:#effff4;border:1px solid #78b99a55;box-shadow:none}
-button:active{transform:scale(.985)}
-.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:11px;color:#a9c5b6;font-weight:700;letter-spacing:.08em}
-input{width:100%;background:#07150f;border:1px solid #4b8066;border-radius:12px;padding:13px;color:white;font-size:22px;letter-spacing:.25em;text-align:center}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hidden{display:none!important}
-#hud{position:fixed;left:12px;right:12px;bottom:12px;z-index:3;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.hudbox{background:#07150fce;border:1px solid #8de6b344;border-radius:12px;padding:9px 12px;font-size:11px;color:#dfffea;backdrop-filter:blur(8px)}
-#back{position:fixed;z-index:4;top:70px;left:16px;padding:10px 14px;font-size:12px}
-#status{color:var(--cyan);font-size:12px;min-height:18px;margin-top:10px}
-#controller{position:fixed;inset:0;z-index:5;background:radial-gradient(ellipse at 50% 20%,#174633,#06120d 70%);display:grid;place-items:center;padding:24px}
-.controller-card{width:min(420px,100%);background:#0c2119;border:1px solid #8bdc9a55;border-radius:26px;padding:24px;box-shadow:0 20px 80px #0009}
-.big{font-size:40px;font-weight:1000;color:var(--lime);letter-spacing:.08em;text-align:center}
-small{color:#9db8a8}
-@media(max-height:650px){.panel{padding:18px}.actions{margin-top:12px}h1{font-size:34px}}
-</style>
-</head>
-<body>
-<canvas id="scene"></canvas><div class="shade"></div>
-<header><div class="brand">GORILLA <span>UNIVERSE</span></div><div class="pill">VR • PROTÓTIPO 0.1</div></header>
-<main id="menu">
-<section class="panel">
-<div class="eyebrow">Explore • Salte • Escale</div>
-<h1>SEU UNIVERSO<br>COMEÇA AQUI.</h1>
-<p>Entre na floresta, teste os movimentos dos braços e prepare-se para explorar mapas coloridos em realidade virtual.</p>
-<div class="actions">
-<button id="play">ENTRAR NO JOGO</button>
-<button class="secondary" id="openController">ABRIR GTAG CONTROLE</button>
-<button class="secondary" id="vr">ATIVAR MODO VR</button>
-</div>
-<div id="status">Aguardando jogador.</div>
-</section>
-</main>
-<button id="back" class="secondary hidden">← MENU</button>
-<div id="hud" class="hidden"><div class="hudbox" id="motion">Movimento: aguardando</div><div class="hudbox">Braços: 3 dedos</div></div>
-<section id="controller" class="hidden">
-<div class="controller-card">
-<div class="eyebrow" style="text-align:center">Controle separado</div>
-<h1 style="text-align:center;font-size:34px">GTAG CONTROLE</h1>
-<p style="text-align:center">Conecte este celular ao jogo usando os códigos da mesma sala.</p>
-<div class="field"><label>CÓDIGO DA SALA • 4 NÚMEROS</label><input id="room" inputmode="numeric" maxlength="4" placeholder="0000"></div>
-<div class="field"><label>CHAVE DE ACESSO • 4 NÚMEROS</label><input id="key" inputmode="numeric" maxlength="4" placeholder="0000"></div>
-<button id="readMotion" style="width:100%">ATIVAR SENSOR DE MOVIMENTO</button>
-<div id="sensorStatus" style="text-align:center;margin-top:12px;color:var(--cyan);font-size:12px">Sensor ainda não ativado.</div>
-<p style="font-size:11px;text-align:center">Protótipo inicial: a conexão entre celulares será ligada na próxima etapa. Os códigos ainda não conectam aparelhos nesta versão.</p>
-<button id="closeController" class="secondary" style="width:100%;margin-top:8px">VOLTAR</button>
-</div>
-</section>
+:root{--lime:#c5ff58;--mint:#77f0c2}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07130f;color:#f5fff7;font-family:system-ui,Arial,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%}
+#menu{position:fixed;inset:0;z-index:3;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#04110a55,#04110a22 40%,#04110a99)}
+header{position:fixed;z-index:4;top:env(safe-area-inset-top,10px);left:0;right:0;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.logo{font-weight:1000;letter-spacing:.08em;font-size:clamp(17px,4vw,26px);text-shadow:0 2px 15px #000}.logo span{color:var(--lime)}.tag{font-size:11px;border:1px solid #c5ff5866;border-radius:30px;padding:7px 10px;background:#071a13cc}
+.card{width:min(440px,100%);padding:26px;border-radius:27px;background:linear-gradient(145deg,#10291fee,#07150fee);border:1px solid #c5ff5855;box-shadow:0 25px 90px #0009;backdrop-filter:blur(14px)}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--lime);font-weight:900;text-transform:uppercase}h1{font-size:clamp(35px,9vw,52px);line-height:.95;letter-spacing:-.055em;margin:12px 0}p{font-size:14px;line-height:1.5;color:#c0d5c7}button{border:0;border-radius:14px;padding:15px 17px;font-size:14px;font-weight:900;background:var(--lime);color:#08140c;width:100%;cursor:pointer}button.alt{background:#1b3b2e;color:#effff4;border:1px solid #78bd9566}button:active{transform:scale(.985)}.buttons{display:grid;gap:10px;margin-top:20px}#status{font-size:12px;color:var(--mint);min-height:18px;margin-top:12px}
+#hud{position:fixed;z-index:2;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:8px;pointer-events:none}.chip{background:#06160fd9;border:1px solid #8de6b344;border-radius:12px;padding:9px 11px;font-size:11px;color:#e5fff0}
+#back{position:fixed;z-index:5;top:65px;left:14px;width:auto;padding:10px 14px;font-size:12px}.hidden{display:none!important}
+#touch{position:fixed;z-index:2;inset:auto 0 0;height:42%;display:none;pointer-events:none}.pad{position:absolute;bottom:22px;width:38vw;height:34vw;max-width:155px;max-height:135px;border:1px solid #d9ffe055;border-radius:50%;background:#0b281b55;pointer-events:auto;touch-action:none}.pad:after{content:'';position:absolute;inset:30%;border-radius:50%;background:#c5ff5866}.left{left:18px}.right{right:18px}
+#controller{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at 50% 15%,#1b5739,#06120c 70%);display:grid;place-items:center;padding:20px}.field{margin:14px 0}.field label{display:block;font-size:10px;color:#b6d6c1;letter-spacing:.12em;margin-bottom:6px}input{width:100%;padding:14px;border-radius:12px;border:1px solid #5c9c76;background:#06140d;color:white;font-size:24px;letter-spacing:.3em;text-align:center}
+</style></head><body>
+<canvas id="world"></canvas><header><div class="logo">GORILLA <span>UNIVERSE</span></div><div class="tag">MUNDO VR • 0.2</div></header>
+<section id="menu"><div class="card"><div class="eyebrow">Explore • Salte • Escale</div><h1>ENTRE NO<br>UNIVERSO.</h1><p>Explore uma floresta 3D em primeira pessoa. No VR, coloque o celular no seu VR Box e entre em uma experiência estereoscópica pelo WebXR.</p><div class="buttons"><button id="play">JOGAR AGORA</button><button id="vr">ENTRAR EM VR • CARDBOARD</button><button class="alt" id="controllerOpen">GTAG CONTROLE • OUTRO CELULAR</button></div><div id="status">Pronto para explorar.</div></div></section>
+<button id="back" class="alt hidden">← MENU</button><div id="hud" class="hidden"><div class="chip" id="moveLabel">MODO NORMAL</div><div class="chip">Mãos de gorila • 3 dedos</div></div>
+<div id="touch"><div class="pad left" id="movePad"></div><div class="pad right" id="armPad"></div></div>
+<section id="controller" class="hidden"><div class="card"><div class="eyebrow">Controle auxiliar</div><h1 style="font-size:34px">GTAG CONTROLE</h1><p>Use o mesmo código nos dois celulares quando o serviço de conexão estiver configurado.</p><div class="field"><label>CÓDIGO DA SALA</label><input id="room" maxlength="4" inputmode="numeric" placeholder="0000"></div><div class="field"><label>CHAVE DE ACESSO</label><input id="key" maxlength="4" inputmode="numeric" placeholder="0000"></div><button id="sensor">ATIVAR SENSOR</button><div id="sensorInfo" style="font-size:12px;color:var(--mint);margin:12px 0">Sensor desligado.</div><p style="font-size:11px">Esta tela já lê o giroscópio deste celular. A comunicação ao vivo entre dois aparelhos ainda precisa de um servidor de sinalização; os códigos, sozinhos, não conectam os celulares.</p><button class="alt" id="controllerClose">VOLTAR</button></div></section>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const canvas=document.querySelector('#scene');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;
-const scene=new THREE.Scene();scene.background=new THREE.Color('#8bc8b0');scene.fog=new THREE.Fog('#8bc8b0',18,65);
-const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,100);camera.position.set(0,2.1,7);
-scene.add(new THREE.HemisphereLight(0xd9fff0,0x35543b,2));
-const sun=new THREE.DirectionalLight(0xfff3ce,2.4);sun.position.set(-5,12,7);sun.castShadow=true;scene.add(sun);
-const ground=new THREE.Mesh(new THREE.CircleGeometry(38,64),new THREE.MeshStandardMaterial({color:'#4c9a5c',roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.15;ground.receiveShadow=true;scene.add(ground);
-const trunkMat=new THREE.MeshStandardMaterial({color:'#69452d'}),leafMats=['#23834d','#36a85b','#65bb5b'].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:1}));
-for(let i=0;i<36;i++){const a=i*2.399,r=9+(i%5)*2.2,x=Math.cos(a)*r,z=Math.sin(a)*r;const h=2.2+(i%4)*.45;
-const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.38,h,8),trunkMat);trunk.position.set(x,h/2-.1,z);trunk.castShadow=true;scene.add(trunk);
-const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25+(i%3)*.25,1),leafMats[i%3]);crown.position.set(x,h+.75,z);crown.castShadow=true;scene.add(crown);}
-const gorilla=new THREE.Group();scene.add(gorilla);
-const fur=new THREE.MeshStandardMaterial({color:'#343a40',roughness:.95}),face=new THREE.MeshStandardMaterial({color:'#b6aaa0',roughness:.8}),dark=new THREE.MeshStandardMaterial({color:'#171b20'});
-const body=new THREE.Mesh(new THREE.SphereGeometry(.58,24,18),fur);body.position.y=1.2;gorilla.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.42,24,18),fur);head.position.set(0,1.9,-.08);gorilla.add(head);
-const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.23,18,12),face);muzzle.scale.set(1,.7,.7);muzzle.position.set(0,1.82,-.43);gorilla.add(muzzle);
-for(const x of [-.16,.16]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.045,12,8),dark);eye.position.set(x,1.98,-.43);gorilla.add(eye);}
-function makeArm(side){const g=new THREE.Group();const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.62,6,12),fur);upper.position.y=-.35;g.add(upper);const palm=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),fur);palm.scale.set(1,.8,1.1);palm.position.y=-.82;g.add(palm);
-for(let i=0;i<3;i++){const f=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.22,4,8),face);f.position.set((i-1)*.14,-1.02,-.05);f.rotation.z=(i-1)*-.18;g.add(f);}
-g.position.set(side*.62,1.35,-.05);gorilla.add(g);return g;}
-const arms=[makeArm(-1),makeArm(1)];
-const menu=document.querySelector('#menu'),hud=document.querySelector('#hud'),back=document.querySelector('#back'),ctrl=document.querySelector('#controller'),status=document.querySelector('#status');
-let playing=false,gyro={alpha:0,beta:0,gamma:0},sensorOn=false;
-function start(){playing=true;menu.classList.add('hidden');hud.classList.remove('hidden');back.classList.remove('hidden');status.textContent='';}
-document.querySelector('#play').onclick=start;
-document.querySelector('#openController').onclick=()=>ctrl.classList.remove('hidden');
-document.querySelector('#closeController').onclick=()=>ctrl.classList.add('hidden');
-back.onclick=()=>{playing=false;menu.classList.remove('hidden');hud.classList.add('hidden');back.classList.add('hidden');};
-document.querySelector('#vr').onclick=async()=>{if(!navigator.xr){status.textContent='WebXR não disponível neste navegador. Use o modo normal por enquanto.';return;}try{const ok=await navigator.xr.isSessionSupported('immersive-vr');status.textContent=ok?'WebXR disponível. A entrada VR será integrada na próxima etapa.':'Este aparelho/navegador não oferece VR imersivo.';}catch(e){status.textContent='Não foi possível verificar o WebXR.';}};
-function motion(e){gyro={alpha:e.alpha||0,beta:e.beta||0,gamma:e.gamma||0};sensorOn=true;document.querySelector('#sensorStatus').textContent='Sensor ativo • mova o celular para testar';}
-document.querySelector('#readMotion').onclick=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error();}window.addEventListener('deviceorientation',motion);document.querySelector('#sensorStatus').textContent='Sensor ativado. Faça movimentos suaves.';}catch(e){document.querySelector('#sensorStatus').textContent='Permita o acesso aos sensores nas configurações do navegador.';}};
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();
-if(playing){camera.position.x=gyro.gamma*.008;camera.rotation.y=-gyro.alpha*Math.PI/180*.18;arms[0].rotation.x=Math.sin(t*2.4)*.14+gyro.beta*.006;arms[1].rotation.x=-Math.sin(t*2.4)*.14-gyro.beta*.006;arms[0].rotation.z=-.12+gyro.gamma*.008;arms[1].rotation.z=.12+gyro.gamma*.008;document.querySelector('#motion').textContent=sensorOn?'Movimento: sensor local ativo':'Movimento: use o celular para olhar';}
-else{camera.position.x=Math.sin(t*.12)*.35;camera.lookAt(0,1.1,0);gorilla.rotation.y=Math.sin(t*.35)*.08;arms[0].rotation.x=Math.sin(t*1.4)*.08;arms[1].rotation.x=-Math.sin(t*1.4)*.08;}
-renderer.render(scene,camera);}
-animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-</script>
-</body></html>
+const $=s=>document.querySelector(s),canvas=$('#world');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.xr.enabled=true;renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x8bcdb3);scene.fog=new THREE.Fog(0x8bcdb3,22,75);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.06,100);camera.position.set(0,1.65,6);scene.add(camera);
+scene.add(new THREE.HemisphereLight(0xdffff0,0x34523b,2.1));const sun=new THREE.DirectionalLight(0xfff0c8,2.2);sun.position.set(-8,14,8);sun.castShadow=true;scene.add(sun);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(55,80),new THREE.MeshStandardMaterial({color:0x4b9858,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
+// Trilhas, pedras e árvores para dar escala ao mundo
+const trunkMat=new THREE.MeshStandardMaterial({color:0x65452e}),leaf=[0x25834e,0x38a85c,0x6ab85b].map(color=>new THREE.MeshStandardMaterial({color,roughness:1}));
+for(let i=0;i<54;i++){let a=i*2.399,r=10+(i%7)*2.7,x=Math.cos(a)*r,z=Math.sin(a)*r,h=2.5+(i%4)*.5;let tr=new THREE.Mesh(new THREE.CylinderGeometry(.2,.38,h,8),trunkMat);tr.position.set(x,h/2,z);tr.castShadow=true;scene.add(tr);let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35+(i%3)*.25,1),leaf[i%3]);crown.position.set(x,h+.7,z);crown.castShadow=true;scene.add(crown);}
+for(let i=0;i<24;i++){let a=i*2.4,r=4+(i%4)*1.3;let rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.35+(i%3)*.18),new THREE.MeshStandardMaterial({color:i%2?0x87978a:0x697b72,roughness:1}));rock.position.set(Math.cos(a)*r,.12,Math.sin(a)*r-4);rock.scale.y=.65;scene.add(rock);}
+const avatar=new THREE.Group();scene.add(avatar);const fur=new THREE.MeshStandardMaterial({color:0x343b40,roughness:1}),skin=new THREE.MeshStandardMaterial({color:0xb4aaa0}),black=new THREE.MeshStandardMaterial({color:0x11181a});
+function makeHand(){const g=new THREE.Group();let palm=new THREE.Mesh(new THREE.SphereGeometry(.16,16,12),fur);palm.scale.set(1,.7,1.15);g.add(palm);for(let i=0;i<3;i++){let f=new THREE.Mesh(new THREE.CapsuleGeometry(.045,.19,4,8),skin);f.position.set((i-1)*.12,-.12,-.06);f.rotation.z=(i-1)*-.16;g.add(f);}return g;}
+const hands=[makeHand(),makeHand()];hands[0].position.set(-.38,-.25,-.65);hands[1].position.set(.38,-.25,-.65);camera.add(...hands);
+const body=new THREE.Mesh(new THREE.SphereGeometry(.42,18,14),fur);body.position.set(0,-.45,.1);camera.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.28,18,14),fur);head.position.set(0,-.08,.1);camera.add(head);const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.16,14,10),skin);muzzle.scale.set(1,.7,.65);muzzle.position.set(0,-.14,-.16);camera.add(muzzle);
+for(let x of [-.105,.105]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.025,10,8),black);eye.position.set(x,-.045,-.15);camera.add(eye);}
+let playing=false,normalYaw=0,normalPitch=0,walk=0,armInput={x:0,y:0},move={x:0,y:0},lastTime=0;
+function enterGame(){playing=true;$('#menu').classList.add('hidden');$('#hud').classList.remove('hidden');$('#touch').style.display='block';$('#back').classList.remove('hidden');$('#moveLabel').textContent=renderer.xr.isPresenting?'WEBXR • VR':'MODO NORMAL';}
+$('#play').onclick=enterGame;
+$('#back').onclick=async()=>{if(renderer.xr.isPresenting){await renderer.xr.getSession()?.end();}playing=false;$('#menu').classList.remove('hidden');$('#hud').classList.add('hidden');$('#touch').style.display='none';$('#back').classList.add('hidden');};
+$('#vr').onclick=async()=>{try{if(!navigator.xr)throw Error('Este navegador não disponibiliza WebXR. Tente abrir no Chrome atualizado.');const supported=await navigator.xr.isSessionSupported('immersive-vr');if(!supported)throw Error('O navegador/aparelho não oferece sessão WebXR imersiva. Não é possível simular o Cardboard com uma tela dividida.');const session=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']});await renderer.xr.setSession(session);enterGame();$('#moveLabel').textContent='WEBXR • VR ATIVO';session.addEventListener('end',()=>{$('#moveLabel').textContent='MODO NORMAL';});}catch(e){$('#status').textContent=e.message||'Não foi possível iniciar o WebXR. Verifique a permissão e tente novamente.';}};
+$('#controllerOpen').onclick=()=>$('#controller').classList.remove('hidden');$('#controllerClose').onclick=()=>$('#controller').classList.add('hidden');
+function bindPad(el,fn){let active=false;const update=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;fn(Math.max(-1,Math.min(1,x)),Math.max(-1,Math.min(1,y)));};el.addEventListener('pointerdown',e=>{active=true;el.setPointerCapture(e.pointerId);update(e)});el.addEventListener('pointermove',e=>{if(active)update(e)});const end=()=>{active=false;fn(0,0)};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
+bindPad($('#movePad'),(x,y)=>move={x,y});bindPad($('#armPad'),(x,y)=>armInput={x,y});
+let sensorData={alpha:0,beta:0,gamma:0};$('#sensor').onclick=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){let p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error();}addEventListener('deviceorientation',e=>sensorData={alpha:e.alpha||0,beta:e.beta||0,gamma:e.gamma||0});$('#sensorInfo').textContent='Sensor ativo neste celular. Comunicação remota ainda não conectada.';}catch(e){$('#sensorInfo').textContent='Permita o acesso aos sensores no navegador.';}};
+function animate(t){renderer.setAnimationLoop(render);function render(time,frame){let dt=Math.min((time-lastTime)/1000||.016,.04);lastTime=time;if(playing&&!renderer.xr.isPresenting){normalYaw-=move.x*dt*1.8;normalPitch=Math.max(-.7,Math.min(.7,normalPitch+move.y*dt));camera.rotation.set(normalPitch,normalYaw,0,'YXZ');const forward=new THREE.Vector3(-Math.sin(normalYaw),0,-Math.cos(normalYaw));const side=new THREE.Vector3(Math.cos(normalYaw),0,-Math.sin(normalYaw));camera.position.addScaledVector(forward,-move.y*dt*3.1);camera.position.addScaledVector(side,move.x*dt*3.1);walk+=dt*(Math.abs(move.x)+Math.abs(move.y))*5;hands[0].position.set(-.38+armInput.x*.28,-.25-armInput.y*.25+Math.sin(walk)*.035,-.65);hands[1].position.set(.38-armInput.x*.28,-.25+armInput.y*.25-Math.sin(walk)*.035,-.65);}
+if(playing&&renderer.xr.isPresenting){const session=renderer.xr.getSession();if(frame&&session){const sources=[...session.inputSources];sources.forEach((src,i)=>{if(!src.gripSpace&&!src.targetRaySpace)return;const pose=frame.getPose(src.gripSpace||src.targetRaySpace,renderer.xr.getReferenceSpace());if(pose){const p=pose.transform.position,q=pose.transform.orientation;hands[i%2].position.set(p.x-camera.position.x,p.y-camera.position.y,p.z-camera.position.z);hands[i%2].quaternion.set(q.x,q.y,q.z,q.w);}});}}
+renderer.render(scene,camera);}}
+animate(0);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script></body></html>
