@@ -20,6 +20,20 @@ header{position:fixed;z-index:4;top:env(safe-area-inset-top,10px);left:0;right:0
 <section id="controller" class="hidden"><div class="card"><div class="eyebrow">Controle auxiliar</div><h1 style="font-size:34px">GTAG CONTROLE</h1><p>Use o mesmo código nos dois celulares quando o serviço de conexão estiver configurado.</p><div class="field"><label>ENDEREÇO / IP DO SERVIDOR</label><input id="serverInput" value="0.peerjs.com" autocapitalize="none" spellcheck="false"></div><div class="field"><label>CÓDIGO DE QUATRO DÍGITOS</label><input id="room" maxlength="4" inputmode="numeric" placeholder="0000"></div><button id="connectControl" class="alt">CONECTAR AO GORILLA UNIVERSE</button><div id="connectInfo" style="font-size:12px;color:var(--mint);margin:10px 0">Ainda não conectado.</div><div class="field"><label>CHAVE DE ACESSO</label><input id="key" maxlength="4" inputmode="numeric" placeholder="0000"></div><button id="sensor">ATIVAR SENSOR</button><div id="sensorInfo" style="font-size:12px;color:var(--mint);margin:12px 0">Sensor desligado.</div><p style="font-size:11px">Esta tela já lê o giroscópio deste celular. A comunicação ao vivo entre dois aparelhos ainda precisa de um servidor de sinalização; os códigos, sozinhos, não conectam os celulares.</p><button class="alt" id="controllerClose">VOLTAR</button></div></section>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script>
+/* Fallback dos menus: funciona mesmo se Three.js/WebXR falhar ao carregar. */
+(function(){
+ const byId=id=>document.getElementById(id);
+ const menu=byId('menu'),controller=byId('controller'),hud=byId('hud'),touch=byId('touch'),back=byId('back'),status=byId('status'),label=byId('moveLabel');
+ function enter(labelText){menu.classList.add('hidden');controller.classList.add('hidden');hud.classList.remove('hidden');touch.style.display='block';back.classList.remove('hidden');label.textContent=labelText;status.textContent='Menu ativado. Se a floresta não aparecer, recarregue a página com internet.';}
+ byId('play').onclick=()=>enter('MODO GORILA • ATIVO');
+ byId('vr').onclick=()=>{enter('VR BOX • TELA DUPLA');status.textContent='Modo VR Box selecionado. A disponibilidade de WebXR depende do navegador.';};
+ byId('handStart').onclick=()=>{status.textContent='Para rastrear as mãos, permita o uso da câmera frontal.';if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(stream=>{const v=byId('handVideo');v.srcObject=stream;v.play().catch(()=>{});status.textContent='Câmera frontal ligada. O rastreador 3D será iniciado quando o motor carregar.';}).catch(()=>status.textContent='Permita o acesso à câmera nas configurações do Chrome.');}};
+ byId('controllerOpen').onclick=()=>controller.classList.remove('hidden');
+ byId('controllerClose').onclick=()=>controller.classList.add('hidden');
+ back.onclick=()=>{menu.classList.remove('hidden');hud.classList.add('hidden');touch.style.display='none';back.classList.add('hidden');};
+})();
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=s=>document.querySelector(s),canvas=$('#world');
