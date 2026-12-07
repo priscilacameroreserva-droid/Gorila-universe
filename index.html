@@ -19,15 +19,15 @@ header{position:fixed;z-index:4;top:env(safe-area-inset-top,10px);left:0;right:0
 <div id="touch"><div class="pad left" id="movePad"></div><div class="pad right" id="armPad"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
 <script>
-/* Fallback dos menus: funciona mesmo se Three.js/WebXR falhar ao carregar. */
+/* Menu simples de reserva: não depende do motor 3D nem de controles extras. */
 (function(){
- const byId=id=>document.getElementById(id);
- const menu=byId('menu'),controller=byId('controller'),hud=byId('hud'),touch=byId('touch'),back=byId('back'),status=byId('status'),label=byId('moveLabel');
- function enter(labelText){menu.classList.add('hidden');controller.classList.add('hidden');hud.classList.remove('hidden');touch.style.display='block';back.classList.remove('hidden');label.textContent=labelText;status.textContent='Menu ativado. Se a floresta não aparecer, recarregue a página com internet.';}
- byId('play').onclick=()=>enter('MODO GORILA • ATIVO');
- byId('vr').onclick=()=>{enter('VR BOX • TELA DUPLA');status.textContent='Modo VR Box selecionado. A disponibilidade de WebXR depende do navegador.';};
- byId('handStart').onclick=()=>{status.textContent='Para rastrear as mãos, permita o uso da câmera frontal.';if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false}).then(stream=>{const v=byId('handVideo');v.srcObject=stream;v.play().catch(()=>{});status.textContent='Câmera frontal ligada. O rastreador 3D será iniciado quando o motor carregar.';}).catch(()=>status.textContent='Permita o acesso à câmera nas configurações do Chrome.');}};
-  back.onclick=()=>{menu.classList.remove('hidden');hud.classList.add('hidden');touch.style.display='none';back.classList.add('hidden');};
+ const $=id=>document.getElementById(id);
+ const menu=$('menu'),hud=$('hud'),touch=$('touch'),back=$('back'),status=$('status'),label=$('moveLabel');
+ function enter(text){menu.classList.add('hidden');hud.classList.remove('hidden');touch.style.display='block';back.classList.remove('hidden');label.textContent=text;status.textContent='Modo selecionado.';}
+ $('play').addEventListener('click',()=>enter('MODO GORILA • ATIVO'));
+ $('vr').addEventListener('click',()=>enter('VR BOX • TELA DUPLA'));
+ $('handStart').addEventListener('click',()=>{status.textContent='Ative a permissão da câmera frontal para rastrear as mãos.';});
+ back.addEventListener('click',()=>{menu.classList.remove('hidden');hud.classList.add('hidden');touch.style.display='none';back.classList.add('hidden');});
 })();
 </script>
 <script type="module">
